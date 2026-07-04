@@ -3164,21 +3164,38 @@ button:disabled,
 
 #cookieConsentBanner button {
   border: 0;
+  box-shadow: none;
   border-radius: 0.35rem;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Open Sans", sans-serif;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 0.5rem 0.95rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  height: auto;
+  text-transform: none;
+  padding: 0.6rem 1rem;
 }
 
 #cookieConsentReject {
   background: #dadee0;
-  color: #1f2529;
+  color: #1f2529 !important;
 }
 
 #cookieConsentAccept {
   background: #f56a6a;
-  color: #ffffff;
+  color: #ffffff !important;
+}
+
+#cookieConsentReject:hover {
+  background: #cfd4d7;
+}
+
+#cookieConsentAccept:hover {
+  background: #e95a5a;
 }
 
 #cookieSettingsLink {
