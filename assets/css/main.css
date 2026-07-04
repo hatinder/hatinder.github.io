@@ -3181,6 +3181,26 @@ button:disabled,
   color: #ffffff;
 }
 
+#cookieSettingsLink {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  border: 0;
+  border-radius: 0.35rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  background: rgba(26, 30, 35, 0.92);
+  cursor: pointer;
+  z-index: 10000;
+}
+
+#cookieSettingsLink:hover {
+  background: #1a1e23;
+}
+
 @media screen and (max-width: 736px) {
   #cookieConsentBanner {
     left: 0.85rem;
@@ -3194,5 +3214,10 @@ button:disabled,
 
   #cookieConsentBanner button {
     width: 100%;
+  }
+
+  #cookieSettingsLink {
+    left: 0.85rem;
+    bottom: 0.35rem;
   }
 }

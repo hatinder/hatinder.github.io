@@ -237,18 +237,88 @@
     }
   }
 
-  function updateAnalyticsConsent(value) {
-    if (typeof window.gtag === "function") {
+  function clearConsent() {
+    try {
+      window.localStorage.removeItem(CONSENT_STORAGE_KEY);
+    } catch (e) {
+      return;
+    }
+  }
+
+  var analyticsConfigured = false;
+
+  function ensureGtagFunction() {
+    if (!window.dataLayer) window.dataLayer = [];
+
+    if (typeof window.gtag !== "function") {
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+    }
+  }
+
+  function loadGaScript() {
+    if (document.getElementById("ga4-gtag-script")) return;
+
+    var gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.id = "ga4-gtag-script";
+    gaScript.src =
+      "https://www.googletagmanager.com/gtag/js?id=" + GA_MEASUREMENT_ID;
+    $head.append(gaScript);
+  }
+
+  function enableAnalytics() {
+    ensureGtagFunction();
+
+    window["ga-disable-" + GA_MEASUREMENT_ID] = false;
+
+    if (!analyticsConfigured) {
+      window.gtag("consent", "default", {
+        analytics_storage: "granted",
+      });
+      window.gtag("js", new Date());
+      window.gtag("config", GA_MEASUREMENT_ID, {
+        anonymize_ip: true,
+      });
+      analyticsConfigured = true;
+    } else {
       window.gtag("consent", "update", {
-        analytics_storage: value,
+        analytics_storage: "granted",
       });
     }
 
-    window["ga-disable-" + GA_MEASUREMENT_ID] = value !== "granted";
+    loadGaScript();
+  }
+
+  function disableAnalytics() {
+    window["ga-disable-" + GA_MEASUREMENT_ID] = true;
+
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", {
+        analytics_storage: "denied",
+      });
+    }
   }
 
   function hideConsentBanner() {
     $("#cookieConsentBanner").remove();
+  }
+
+  function ensureCookieSettingsControl() {
+    if ($("#cookieSettingsLink").length > 0) return;
+
+    var $cookieSettingsLink = $(
+      '<button type="button" id="cookieSettingsLink" aria-label="Cookie settings">Cookie Settings</button>',
+    );
+
+    $body.append($cookieSettingsLink);
+
+    $cookieSettingsLink.on("click", function () {
+      clearConsent();
+      disableAnalytics();
+      showConsentBanner();
+    });
   }
 
   function showConsentBanner() {
@@ -268,23 +338,27 @@
 
     $("#cookieConsentAccept").on("click", function () {
       storeConsent("granted");
-      updateAnalyticsConsent("granted");
+      enableAnalytics();
       hideConsentBanner();
     });
 
     $("#cookieConsentReject").on("click", function () {
       storeConsent("denied");
-      updateAnalyticsConsent("denied");
+      disableAnalytics();
       hideConsentBanner();
     });
   }
 
   var consentValue = getStoredConsent();
 
-  if (consentValue === "granted" || consentValue === "denied") {
-    updateAnalyticsConsent(consentValue);
+  ensureCookieSettingsControl();
+
+  if (consentValue === "granted") {
+    enableAnalytics();
+  } else if (consentValue === "denied") {
+    disableAnalytics();
   } else {
-    updateAnalyticsConsent("denied");
+    disableAnalytics();
     showConsentBanner();
   }
 })(jQuery);
