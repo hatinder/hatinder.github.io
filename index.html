@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="assets/css/main.css" />
     <style>
       .profile-image {
-        max-width: 50%;
+        max-width: 34%;
         height: auto;
         border-radius: 12px;
       }
@@ -66,7 +66,76 @@
         font-size: 0.85em;
         color: #333;
       }
+      .name-with-avatar {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .name-avatar {
+        width: 56px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #e8e8e8;
+      }
+      .banner-info-panel {
+        flex-shrink: 0;
+        width: 34%;
+        background: #f7f9fb;
+        border: 1px solid #e1e7ee;
+        border-left: 4px solid #0066cc;
+        border-radius: 10px;
+        padding: 22px;
+        align-self: flex-start;
+      }
+      .banner-info-panel h3 {
+        margin: 0 0 12px 0;
+        color: #1a1a2e;
+      }
+      .banner-highlights {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .banner-highlights li {
+        margin: 0 0 10px 0;
+        color: #3f4b56;
+      }
+      .banner-highlights li:last-child {
+        margin-bottom: 0;
+      }
+      @media screen and (max-width: 736px) {
+        .name-avatar {
+          width: 42px;
+          height: 42px;
+        }
+        .banner-info-panel {
+          width: 100%;
+          margin-top: 18px;
+        }
+      }
     </style>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-FRYJRMSGP4"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+
+      gtag("consent", "default", {
+        analytics_storage: "denied",
+      });
+
+      gtag("js", new Date());
+
+      gtag("config", "G-FRYJRMSGP4", {
+        anonymize_ip: true,
+      });
+    </script>
   </head>
   <body class="is-preload">
     <!-- Wrapper -->
@@ -81,7 +150,14 @@
           <section id="banner">
             <div class="content">
               <header>
-                <h1>Hatinder Jeet Singh</h1>
+                <h1 class="name-with-avatar">
+                  <img
+                    src="images/profile.JPG"
+                    alt="Hatinder Jeet Singh"
+                    class="name-avatar"
+                  />
+                  <span>Hatinder Jeet Singh</span>
+                </h1>
                 <p style="font-size: 1.3em; margin: 15px 0">
                   Senior Technology Leader | Financial Platforms & Quantitative
                   Systems
@@ -102,13 +178,27 @@
                 </p>
               </header>
             </div>
-            <span class="image object">
-              <img
-                src="images/profile.JPG"
-                alt="Hatinder Jeet Singh - Technology Leader"
-                class="profile-image"
-              />
-            </span>
+            <aside class="banner-info-panel">
+              <h3>At a Glance</h3>
+              <ul class="banner-highlights">
+                <li>
+                  <strong>Current Role:</strong> Executive Director, Goldman
+                  Sachs
+                </li>
+                <li>
+                  <strong>Focus:</strong> Risk, lending, and trading technology
+                  platforms
+                </li>
+                <li>
+                  <strong>Strengths:</strong> Cloud architecture, quantitative
+                  systems, AI-enabled delivery
+                </li>
+                <li>
+                  <strong>Experience:</strong> 25+ years across engineering and
+                  leadership
+                </li>
+              </ul>
+            </aside>
           </section>
 
           <!-- Section -->
