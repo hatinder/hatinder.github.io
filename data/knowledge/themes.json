@@ -1,0 +1,85 @@
+{
+  "themes": [
+    {
+      "id": "ZK-THEME-algorithms",
+      "title": "Algorithms & Data Structures",
+      "type": "theme",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "theme",
+        "algorithms"
+      ],
+      "summary": "Fundamental and advanced algorithms with complexity analysis.",
+      "body": "",
+      "path": "content/themes/algorithms.md",
+      "links": []
+    },
+    {
+      "id": "ZK-THEME-cloud-architecture",
+      "title": "Cloud Architecture",
+      "type": "theme",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "theme",
+        "cloud"
+      ],
+      "summary": "AWS-native design patterns, distributed systems, and infrastructure principles.",
+      "body": "",
+      "path": "content/themes/cloud-architecture.md",
+      "links": []
+    },
+    {
+      "id": "ZK-THEME-machine-learning",
+      "title": "Machine Learning & AI",
+      "type": "theme",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "theme",
+        "ml",
+        "ai"
+      ],
+      "summary": "ML fundamentals, model evaluation, LLMs, and AI-assisted engineering.",
+      "body": "",
+      "path": "content/themes/machine-learning.md",
+      "links": []
+    },
+    {
+      "id": "ZK-THEME-quantitative-finance",
+      "title": "Quantitative Finance",
+      "type": "theme",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "theme",
+        "quant-finance"
+      ],
+      "summary": "Risk analytics, derivatives pricing, fixed income, and stochastic models.",
+      "body": "",
+      "path": "content/themes/quantitative-finance.md",
+      "links": []
+    },
+    {
+      "id": "ZK-THEME-unix-engineering",
+      "title": "Unix & Systems Engineering",
+      "type": "theme",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "theme",
+        "unix"
+      ],
+      "summary": "Unix philosophy, shell scripting, system design, and engineering fundamentals.",
+      "body": "",
+      "path": "content/themes/unix-engineering.md",
+      "links": []
+    }
+  ]
+}

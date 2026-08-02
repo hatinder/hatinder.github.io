@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Notes | Public Knowledge Initiative</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body class="is-preload">
+    <div id="wrapper">
+      <div id="main">
+        <div class="inner">
+          <header id="headerContent"></header>
+          <section>
+            <header class="major"><h2>Knowledge Notes</h2></header>
+            <p>Markdown is the source of truth. This HTML page is the strategic browsing layer.</p>
+            <div id="knowledgeNotesList"></div>
+          </section>
+        </div>
+      </div>
+      <div id="sidebarContent"></div>
+    </div>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/knowledge.js"></script>
+    <script>
+      $(function () {
+        $('#sidebarContent').load('sidebar.html');
+        $('#headerContent').load('header.html');
+      });
+      KnowledgePages.initNotes();
+    </script>
+  </body>
+</html>

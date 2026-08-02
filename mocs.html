@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>MOCs | Public Knowledge Initiative</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body class="is-preload">
+    <div id="wrapper">
+      <div id="main">
+        <div class="inner">
+          <header id="headerContent"></header>
+          <section>
+            <header class="major"><h2>Maps Of Content</h2></header>
+            <p>MOCs provide curated reading order across connected notes.</p>
+            <div id="knowledgeMocList"></div>
+          </section>
+        </div>
+      </div>
+      <div id="sidebarContent"></div>
+    </div>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+      async function initMocs() {
+        const target = document.getElementById('knowledgeMocList');
+        if (!target) return;
+        const res = await fetch('data/knowledge/mocs.json');
+        const data = await res.json();
+        target.innerHTML = data.mocs.map((m) => `<article class="box"><h3>${m.title}</h3><p>${m.summary || ''}</p><p><strong>Children:</strong> ${(m.children || []).join(', ')}</p><p><a href="${m.path}" target="_blank" rel="noopener">Open markdown source</a></p></article>`).join('');
+      }
+      $(function () {
+        $('#sidebarContent').load('sidebar.html');
+        $('#headerContent').load('header.html');
+      });
+      initMocs();
+    </script>
+  </body>
+</html>

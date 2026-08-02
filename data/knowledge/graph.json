@@ -1,0 +1,557 @@
+{
+  "nodes": [
+    {
+      "id": "ZK-20260712-ALG-001-sorting-complexity",
+      "title": "Sorting Algorithm Complexity Comparison",
+      "type": "permanent",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "tags": [
+        "sorting",
+        "complexity",
+        "big-o"
+      ],
+      "summary": "A practical comparison of sorting algorithms by time and space complexity.",
+      "path": "content/notes/permanent/ZK-20260712-ALG-001-sorting-complexity.md"
+    },
+    {
+      "id": "ZK-20260712-ALG-002-quicksort",
+      "title": "Quicksort — Partition Strategy and Pivot Selection",
+      "type": "permanent",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "tags": [
+        "sorting",
+        "quicksort",
+        "divide-and-conquer"
+      ],
+      "summary": "Quicksort partitions around a pivot; pivot choice dominates performance.",
+      "path": "content/notes/permanent/ZK-20260712-ALG-002-quicksort.md"
+    },
+    {
+      "id": "ZK-20260712-ALG-003-dynamic-programming",
+      "title": "Dynamic Programming — Optimal Substructure and Memoisation",
+      "type": "permanent",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "tags": [
+        "dp",
+        "optimisation",
+        "memoisation"
+      ],
+      "summary": "DP solves problems by breaking them into overlapping subproblems and caching results.",
+      "path": "content/notes/permanent/ZK-20260712-ALG-003-dynamic-programming.md"
+    },
+    {
+      "id": "ZK-20260712-ALG-004-graph-bfs-dfs",
+      "title": "BFS and DFS — When to Use Which Graph Traversal",
+      "type": "permanent",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "tags": [
+        "graphs",
+        "bfs",
+        "dfs",
+        "traversal"
+      ],
+      "summary": "BFS explores layer by layer; DFS goes deep first. Each is optimal for different problems.",
+      "path": "content/notes/permanent/ZK-20260712-ALG-004-graph-bfs-dfs.md"
+    },
+    {
+      "id": "ZK-20260712-ALG-005-dijkstra",
+      "title": "Dijkstra's Algorithm — Shortest Path in Weighted Graphs",
+      "type": "permanent",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "tags": [
+        "graphs",
+        "shortest-path",
+        "dijkstra",
+        "priority-queue"
+      ],
+      "summary": "Dijkstra finds the shortest path from a source in O((V+E) log V) using a min-heap.",
+      "path": "content/notes/permanent/ZK-20260712-ALG-005-dijkstra.md"
+    },
+    {
+      "id": "ZK-20260712-CLD-001-aws-well-architected",
+      "title": "AWS Well-Architected Framework — Five Pillars",
+      "type": "permanent",
+      "theme": "cloud-architecture",
+      "status": "evergreen",
+      "tags": [
+        "aws",
+        "well-architected",
+        "cloud"
+      ],
+      "summary": "Five pillars that define production-grade cloud architecture on AWS.",
+      "path": "content/notes/permanent/ZK-20260712-CLD-001-aws-well-architected.md"
+    },
+    {
+      "id": "ZK-20260712-CLD-002-microservices-patterns",
+      "title": "Microservices Decomposition Patterns",
+      "type": "permanent",
+      "theme": "cloud-architecture",
+      "status": "evergreen",
+      "tags": [
+        "microservices",
+        "ddd",
+        "decomposition"
+      ],
+      "summary": "Decompose services by business capability, not by technology layer.",
+      "path": "content/notes/permanent/ZK-20260712-CLD-002-microservices-patterns.md"
+    },
+    {
+      "id": "ZK-20260712-CLD-003-event-driven-architecture",
+      "title": "Event-Driven Architecture with Kafka",
+      "type": "permanent",
+      "theme": "cloud-architecture",
+      "status": "evergreen",
+      "tags": [
+        "kafka",
+        "event-driven",
+        "streaming"
+      ],
+      "summary": "Kafka decouples producers from consumers and enables replay, scaling, and audit trails.",
+      "path": "content/notes/permanent/ZK-20260712-CLD-003-event-driven-architecture.md"
+    },
+    {
+      "id": "ZK-20260712-CLD-004-infrastructure-as-code",
+      "title": "Infrastructure as Code — Terraform Best Practices",
+      "type": "permanent",
+      "theme": "cloud-architecture",
+      "status": "evergreen",
+      "tags": [
+        "terraform",
+        "iac",
+        "devops"
+      ],
+      "summary": "Terraform enables reproducible, version-controlled cloud infrastructure.",
+      "path": "content/notes/permanent/ZK-20260712-CLD-004-infrastructure-as-code.md"
+    },
+    {
+      "id": "ZK-20260712-ML-001-model-evaluation",
+      "title": "Model Evaluation Metrics — Classification and Regression",
+      "type": "permanent",
+      "theme": "machine-learning",
+      "status": "evergreen",
+      "tags": [
+        "ml",
+        "evaluation",
+        "metrics"
+      ],
+      "summary": "Choosing the right metric matters more than optimising the wrong one.",
+      "path": "content/notes/permanent/ZK-20260712-ML-001-model-evaluation.md"
+    },
+    {
+      "id": "ZK-20260712-ML-002-llm-prompt-engineering",
+      "title": "LLM Prompt Engineering Patterns",
+      "type": "permanent",
+      "theme": "machine-learning",
+      "status": "evergreen",
+      "tags": [
+        "llm",
+        "prompt-engineering",
+        "ai"
+      ],
+      "summary": "Structured prompts dramatically improve LLM output quality and reliability.",
+      "path": "content/notes/permanent/ZK-20260712-ML-002-llm-prompt-engineering.md"
+    },
+    {
+      "id": "ZK-20260712-ML-003-feature-engineering",
+      "title": "Feature Engineering for Financial Time Series",
+      "type": "permanent",
+      "theme": "machine-learning",
+      "status": "evergreen",
+      "tags": [
+        "ml",
+        "feature-engineering",
+        "time-series"
+      ],
+      "summary": "Feature quality dominates model performance — garbage in, garbage out.",
+      "path": "content/notes/permanent/ZK-20260712-ML-003-feature-engineering.md"
+    },
+    {
+      "id": "ZK-20260712-QF-001-var-calculation",
+      "title": "Value at Risk (VaR) — Methods and Limitations",
+      "type": "permanent",
+      "theme": "quantitative-finance",
+      "status": "evergreen",
+      "tags": [
+        "var",
+        "risk",
+        "quant-finance"
+      ],
+      "summary": "VaR estimates maximum expected loss at a given confidence level over a holding period.",
+      "path": "content/notes/permanent/ZK-20260712-QF-001-var-calculation.md"
+    },
+    {
+      "id": "ZK-20260712-QF-002-xva-adjustments",
+      "title": "XVA — Valuation Adjustments for Derivatives",
+      "type": "permanent",
+      "theme": "quantitative-finance",
+      "status": "evergreen",
+      "tags": [
+        "xva",
+        "derivatives",
+        "credit-risk"
+      ],
+      "summary": "XVA adjustments account for counterparty credit risk, funding costs, and capital charges.",
+      "path": "content/notes/permanent/ZK-20260712-QF-002-xva-adjustments.md"
+    },
+    {
+      "id": "ZK-20260712-QF-003-fixed-income-basics",
+      "title": "Fixed Income Fundamentals — Duration, Convexity, and Yield",
+      "type": "permanent",
+      "theme": "quantitative-finance",
+      "status": "evergreen",
+      "tags": [
+        "fixed-income",
+        "duration",
+        "bonds"
+      ],
+      "summary": "Duration measures interest rate sensitivity; convexity corrects for non-linearity.",
+      "path": "content/notes/permanent/ZK-20260712-QF-003-fixed-income-basics.md"
+    },
+    {
+      "id": "ZK-20260712-UNIX-001-unix-philosophy",
+      "title": "Unix Philosophy — Small Tools That Compose",
+      "type": "permanent",
+      "theme": "unix-engineering",
+      "status": "evergreen",
+      "tags": [
+        "unix",
+        "philosophy",
+        "design"
+      ],
+      "summary": "Write programs that do one thing well and that work together via text streams.",
+      "path": "content/notes/permanent/ZK-20260712-UNIX-001-unix-philosophy.md"
+    },
+    {
+      "id": "ZK-20260712-UNIX-002-shell-scripting-patterns",
+      "title": "Shell Scripting — Reliability Patterns",
+      "type": "permanent",
+      "theme": "unix-engineering",
+      "status": "evergreen",
+      "tags": [
+        "bash",
+        "shell-scripting",
+        "unix"
+      ],
+      "summary": "Reliable shell scripts fail fast, quote variables, and handle errors explicitly.",
+      "path": "content/notes/permanent/ZK-20260712-UNIX-002-shell-scripting-patterns.md"
+    },
+    {
+      "id": "ZK-MOC-algorithms",
+      "title": "Algorithms MOC",
+      "type": "moc",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "tags": [
+        "moc",
+        "algorithms"
+      ],
+      "summary": "Map of algorithms and data structures content — from sorting to graph traversal.",
+      "path": "content/mocs/ZK-MOC-algorithms.md"
+    },
+    {
+      "id": "ZK-MOC-cloud-architecture",
+      "title": "Cloud Architecture MOC",
+      "type": "moc",
+      "theme": "cloud-architecture",
+      "status": "evergreen",
+      "tags": [
+        "moc",
+        "cloud"
+      ],
+      "summary": "Map of cloud architecture patterns — AWS, microservices, event-driven systems.",
+      "path": "content/mocs/ZK-MOC-cloud-architecture.md"
+    },
+    {
+      "id": "ZK-MOC-machine-learning",
+      "title": "Machine Learning MOC",
+      "type": "moc",
+      "theme": "machine-learning",
+      "status": "evergreen",
+      "tags": [
+        "moc",
+        "ml"
+      ],
+      "summary": "Map of ML content — evaluation, LLMs, and financial feature engineering.",
+      "path": "content/mocs/ZK-MOC-machine-learning.md"
+    },
+    {
+      "id": "ZK-MOC-quantitative-finance",
+      "title": "Quantitative Finance MOC",
+      "type": "moc",
+      "theme": "quantitative-finance",
+      "status": "evergreen",
+      "tags": [
+        "moc",
+        "quant-finance"
+      ],
+      "summary": "Map of quantitative finance content — risk, derivatives, and fixed income.",
+      "path": "content/mocs/ZK-MOC-quantitative-finance.md"
+    },
+    {
+      "id": "ZK-MOC-unix-engineering",
+      "title": "Unix & Engineering MOC",
+      "type": "moc",
+      "theme": "unix-engineering",
+      "status": "evergreen",
+      "tags": [
+        "moc",
+        "unix"
+      ],
+      "summary": "Map of Unix and systems engineering content.",
+      "path": "content/mocs/ZK-MOC-unix-engineering.md"
+    },
+    {
+      "id": "ZK-THEME-algorithms",
+      "title": "Algorithms & Data Structures",
+      "type": "theme",
+      "theme": null,
+      "status": "evergreen",
+      "tags": [
+        "theme",
+        "algorithms"
+      ],
+      "summary": "Fundamental and advanced algorithms with complexity analysis.",
+      "path": "content/themes/algorithms.md"
+    },
+    {
+      "id": "ZK-THEME-cloud-architecture",
+      "title": "Cloud Architecture",
+      "type": "theme",
+      "theme": null,
+      "status": "evergreen",
+      "tags": [
+        "theme",
+        "cloud"
+      ],
+      "summary": "AWS-native design patterns, distributed systems, and infrastructure principles.",
+      "path": "content/themes/cloud-architecture.md"
+    },
+    {
+      "id": "ZK-THEME-machine-learning",
+      "title": "Machine Learning & AI",
+      "type": "theme",
+      "theme": null,
+      "status": "evergreen",
+      "tags": [
+        "theme",
+        "ml",
+        "ai"
+      ],
+      "summary": "ML fundamentals, model evaluation, LLMs, and AI-assisted engineering.",
+      "path": "content/themes/machine-learning.md"
+    },
+    {
+      "id": "ZK-THEME-quantitative-finance",
+      "title": "Quantitative Finance",
+      "type": "theme",
+      "theme": null,
+      "status": "evergreen",
+      "tags": [
+        "theme",
+        "quant-finance"
+      ],
+      "summary": "Risk analytics, derivatives pricing, fixed income, and stochastic models.",
+      "path": "content/themes/quantitative-finance.md"
+    },
+    {
+      "id": "ZK-THEME-unix-engineering",
+      "title": "Unix & Systems Engineering",
+      "type": "theme",
+      "theme": null,
+      "status": "evergreen",
+      "tags": [
+        "theme",
+        "unix"
+      ],
+      "summary": "Unix philosophy, shell scripting, system design, and engineering fundamentals.",
+      "path": "content/themes/unix-engineering.md"
+    }
+  ],
+  "edges": [
+    {
+      "source": "ZK-20260712-ALG-001-sorting-complexity",
+      "target": "ZK-20260712-ALG-002-quicksort",
+      "type": "elaborates"
+    },
+    {
+      "source": "ZK-20260712-ALG-001-sorting-complexity",
+      "target": "ZK-20260712-ALG-003-dynamic-programming",
+      "type": "references"
+    },
+    {
+      "source": "ZK-20260712-ALG-002-quicksort",
+      "target": "ZK-20260712-ALG-001-sorting-complexity",
+      "type": "supports"
+    },
+    {
+      "source": "ZK-20260712-ALG-002-quicksort",
+      "target": "ZK-20260712-ALG-004-graph-bfs-dfs",
+      "type": "references"
+    },
+    {
+      "source": "ZK-20260712-ALG-003-dynamic-programming",
+      "target": "ZK-20260712-ALG-001-sorting-complexity",
+      "type": "references"
+    },
+    {
+      "source": "ZK-20260712-ALG-003-dynamic-programming",
+      "target": "ZK-20260712-ALG-004-graph-bfs-dfs",
+      "type": "contrasts"
+    },
+    {
+      "source": "ZK-20260712-ALG-004-graph-bfs-dfs",
+      "target": "ZK-20260712-ALG-005-dijkstra",
+      "type": "elaborates"
+    },
+    {
+      "source": "ZK-20260712-ALG-004-graph-bfs-dfs",
+      "target": "ZK-20260712-ALG-003-dynamic-programming",
+      "type": "contrasts"
+    },
+    {
+      "source": "ZK-20260712-ALG-005-dijkstra",
+      "target": "ZK-20260712-ALG-004-graph-bfs-dfs",
+      "type": "supports"
+    },
+    {
+      "source": "ZK-20260712-CLD-001-aws-well-architected",
+      "target": "ZK-20260712-CLD-002-microservices-patterns",
+      "type": "elaborates"
+    },
+    {
+      "source": "ZK-20260712-CLD-001-aws-well-architected",
+      "target": "ZK-20260712-CLD-003-event-driven-architecture",
+      "type": "supports"
+    },
+    {
+      "source": "ZK-20260712-CLD-002-microservices-patterns",
+      "target": "ZK-20260712-CLD-001-aws-well-architected",
+      "type": "supports"
+    },
+    {
+      "source": "ZK-20260712-CLD-002-microservices-patterns",
+      "target": "ZK-20260712-CLD-003-event-driven-architecture",
+      "type": "elaborates"
+    },
+    {
+      "source": "ZK-20260712-CLD-003-event-driven-architecture",
+      "target": "ZK-20260712-CLD-002-microservices-patterns",
+      "type": "supports"
+    },
+    {
+      "source": "ZK-20260712-CLD-003-event-driven-architecture",
+      "target": "ZK-20260712-CLD-004-infrastructure-as-code",
+      "type": "references"
+    },
+    {
+      "source": "ZK-20260712-CLD-004-infrastructure-as-code",
+      "target": "ZK-20260712-CLD-001-aws-well-architected",
+      "type": "supports"
+    },
+    {
+      "source": "ZK-20260712-ML-001-model-evaluation",
+      "target": "ZK-20260712-ML-002-llm-prompt-engineering",
+      "type": "references"
+    },
+    {
+      "source": "ZK-20260712-ML-001-model-evaluation",
+      "target": "ZK-20260712-ML-003-feature-engineering",
+      "type": "supports"
+    },
+    {
+      "source": "ZK-20260712-ML-002-llm-prompt-engineering",
+      "target": "ZK-20260712-ML-001-model-evaluation",
+      "type": "references"
+    },
+    {
+      "source": "ZK-20260712-ML-002-llm-prompt-engineering",
+      "target": "ZK-20260712-ML-003-feature-engineering",
+      "type": "references"
+    },
+    {
+      "source": "ZK-20260712-ML-003-feature-engineering",
+      "target": "ZK-20260712-ML-001-model-evaluation",
+      "type": "supports"
+    },
+    {
+      "source": "ZK-20260712-ML-003-feature-engineering",
+      "target": "ZK-20260712-QF-001-var-calculation",
+      "type": "applies-to"
+    },
+    {
+      "source": "ZK-20260712-QF-001-var-calculation",
+      "target": "ZK-20260712-QF-002-xva-adjustments",
+      "type": "elaborates"
+    },
+    {
+      "source": "ZK-20260712-QF-001-var-calculation",
+      "target": "ZK-20260712-ML-003-feature-engineering",
+      "type": "references"
+    },
+    {
+      "source": "ZK-20260712-QF-002-xva-adjustments",
+      "target": "ZK-20260712-QF-001-var-calculation",
+      "type": "supports"
+    },
+    {
+      "source": "ZK-20260712-QF-002-xva-adjustments",
+      "target": "ZK-20260712-QF-003-fixed-income-basics",
+      "type": "references"
+    },
+    {
+      "source": "ZK-20260712-QF-003-fixed-income-basics",
+      "target": "ZK-20260712-QF-002-xva-adjustments",
+      "type": "references"
+    },
+    {
+      "source": "ZK-20260712-UNIX-001-unix-philosophy",
+      "target": "ZK-20260712-UNIX-002-shell-scripting-patterns",
+      "type": "elaborates"
+    },
+    {
+      "source": "ZK-20260712-UNIX-001-unix-philosophy",
+      "target": "ZK-20260712-CLD-002-microservices-patterns",
+      "type": "applies-to"
+    },
+    {
+      "source": "ZK-20260712-UNIX-002-shell-scripting-patterns",
+      "target": "ZK-20260712-UNIX-001-unix-philosophy",
+      "type": "supports"
+    },
+    {
+      "source": "ZK-20260712-UNIX-002-shell-scripting-patterns",
+      "target": "ZK-20260712-CLD-004-infrastructure-as-code",
+      "type": "references"
+    },
+    {
+      "source": "ZK-MOC-algorithms",
+      "target": "ZK-20260712-ALG-001-sorting-complexity",
+      "type": "references"
+    },
+    {
+      "source": "ZK-MOC-cloud-architecture",
+      "target": "ZK-20260712-CLD-001-aws-well-architected",
+      "type": "references"
+    },
+    {
+      "source": "ZK-MOC-machine-learning",
+      "target": "ZK-20260712-ML-001-model-evaluation",
+      "type": "references"
+    },
+    {
+      "source": "ZK-MOC-quantitative-finance",
+      "target": "ZK-20260712-QF-001-var-calculation",
+      "type": "references"
+    },
+    {
+      "source": "ZK-MOC-unix-engineering",
+      "target": "ZK-20260712-UNIX-001-unix-philosophy",
+      "type": "references"
+    }
+  ]
+}

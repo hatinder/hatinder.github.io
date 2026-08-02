@@ -1,0 +1,141 @@
+{
+  "mocs": [
+    {
+      "id": "ZK-MOC-algorithms",
+      "title": "Algorithms MOC",
+      "type": "moc",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "moc",
+        "algorithms"
+      ],
+      "summary": "Map of algorithms and data structures content — from sorting to graph traversal.",
+      "children": [
+        "ZK-20260712-ALG-001-sorting-complexity",
+        "ZK-20260712-ALG-002-quicksort",
+        "ZK-20260712-ALG-003-dynamic-programming",
+        "ZK-20260712-ALG-004-graph-bfs-dfs",
+        "ZK-20260712-ALG-005-dijkstra"
+      ],
+      "links": [
+        {
+          "target": "ZK-20260712-ALG-001-sorting-complexity",
+          "type": "references"
+        }
+      ],
+      "body": "## Foundations\n- Complexity analysis and sorting comparison\n- Quicksort pivot strategies\n## Problem Solving Techniques\n- Dynamic programming (DP)\n## Graph Algorithms\n- BFS vs DFS traversal\n- Dijkstra shortest path",
+      "path": "content/mocs/ZK-MOC-algorithms.md"
+    },
+    {
+      "id": "ZK-MOC-cloud-architecture",
+      "title": "Cloud Architecture MOC",
+      "type": "moc",
+      "theme": "cloud-architecture",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "moc",
+        "cloud"
+      ],
+      "summary": "Map of cloud architecture patterns — AWS, microservices, event-driven systems.",
+      "children": [
+        "ZK-20260712-CLD-001-aws-well-architected",
+        "ZK-20260712-CLD-002-microservices-patterns",
+        "ZK-20260712-CLD-003-event-driven-architecture",
+        "ZK-20260712-CLD-004-infrastructure-as-code"
+      ],
+      "links": [
+        {
+          "target": "ZK-20260712-CLD-001-aws-well-architected",
+          "type": "references"
+        }
+      ],
+      "body": "## AWS Foundations\n- Well-Architected Framework five pillars\n## Service Design\n- Microservices decomposition patterns\n## Data and Events\n- Event-driven architecture with Kafka\n## Infrastructure\n- Terraform best practices",
+      "path": "content/mocs/ZK-MOC-cloud-architecture.md"
+    },
+    {
+      "id": "ZK-MOC-machine-learning",
+      "title": "Machine Learning MOC",
+      "type": "moc",
+      "theme": "machine-learning",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "moc",
+        "ml"
+      ],
+      "summary": "Map of ML content — evaluation, LLMs, and financial feature engineering.",
+      "children": [
+        "ZK-20260712-ML-001-model-evaluation",
+        "ZK-20260712-ML-002-llm-prompt-engineering",
+        "ZK-20260712-ML-003-feature-engineering"
+      ],
+      "links": [
+        {
+          "target": "ZK-20260712-ML-001-model-evaluation",
+          "type": "references"
+        }
+      ],
+      "body": "## Evaluation\n- Classification and regression metrics\n## LLMs\n- Prompt engineering patterns\n## Applied ML\n- Feature engineering for financial time series",
+      "path": "content/mocs/ZK-MOC-machine-learning.md"
+    },
+    {
+      "id": "ZK-MOC-quantitative-finance",
+      "title": "Quantitative Finance MOC",
+      "type": "moc",
+      "theme": "quantitative-finance",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "moc",
+        "quant-finance"
+      ],
+      "summary": "Map of quantitative finance content — risk, derivatives, and fixed income.",
+      "children": [
+        "ZK-20260712-QF-001-var-calculation",
+        "ZK-20260712-QF-002-xva-adjustments",
+        "ZK-20260712-QF-003-fixed-income-basics"
+      ],
+      "links": [
+        {
+          "target": "ZK-20260712-QF-001-var-calculation",
+          "type": "references"
+        }
+      ],
+      "body": "## Risk Measurement\n- Value at Risk methods and limitations\n## Derivatives Pricing\n- XVA adjustments\n## Rates\n- Duration, convexity, DV01",
+      "path": "content/mocs/ZK-MOC-quantitative-finance.md"
+    },
+    {
+      "id": "ZK-MOC-unix-engineering",
+      "title": "Unix & Engineering MOC",
+      "type": "moc",
+      "theme": "unix-engineering",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "moc",
+        "unix"
+      ],
+      "summary": "Map of Unix and systems engineering content.",
+      "children": [
+        "ZK-20260712-UNIX-001-unix-philosophy",
+        "ZK-20260712-UNIX-002-shell-scripting-patterns"
+      ],
+      "links": [
+        {
+          "target": "ZK-20260712-UNIX-001-unix-philosophy",
+          "type": "references"
+        }
+      ],
+      "body": "## Philosophy\n- Unix design principles\n## Practice\n- Shell scripting reliability patterns",
+      "path": "content/mocs/ZK-MOC-unix-engineering.md"
+    }
+  ]
+}
