@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Start Here | Public Knowledge Initiative</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body class="is-preload">
+    <div id="wrapper">
+      <div id="main">
+        <div class="inner">
+          <header id="headerContent"></header>
+          <section>
+            <header class="major"><h2>Start Here</h2></header>
+            <p>This is a philanthropy-first knowledge initiative designed for learners, practitioners, and researchers.</p>
+            <div class="features">
+              <article><span class="icon solid fa-seedling"></span><div class="content"><h3>New Learners</h3><p>Begin with foundations, then use MOCs to expand context.</p><a href="mocs.html">Open MOCs</a></div></article>
+              <article><span class="icon solid fa-cogs"></span><div class="content"><h3>Practitioners</h3><p>Use project notes and graph exploration to find implementation patterns.</p><a href="graph.html">Open Graph</a></div></article>
+              <article><span class="icon solid fa-search"></span><div class="content"><h3>Researchers</h3><p>Search connected notes and follow typed relationships.</p><a href="search.html">Open Search</a></div></article>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div id="sidebarContent"></div>
+    </div>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+      $(function () {
+        $('#sidebarContent').load('sidebar.html');
+        $('#headerContent').load('header.html');
+      });
+    </script>
+  </body>
+</html>

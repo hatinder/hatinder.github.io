@@ -1,0 +1,453 @@
+{
+  "notes": [
+    {
+      "id": "ZK-20260712-ALG-001-sorting-complexity",
+      "title": "Sorting Algorithm Complexity Comparison",
+      "type": "permanent",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "sorting",
+        "complexity",
+        "big-o"
+      ],
+      "summary": "A practical comparison of sorting algorithms by time and space complexity.",
+      "links": [
+        {
+          "target": "ZK-20260712-ALG-002-quicksort",
+          "type": "elaborates"
+        },
+        {
+          "target": "ZK-20260712-ALG-003-dynamic-programming",
+          "type": "references"
+        }
+      ],
+      "body": "## Overview\n\nChoosing the right sorting algorithm depends on data size, ordering guarantees, and memory constraints.\n\n| Algorithm  | Best    | Average  | Worst    | Space  | Stable |\n|------------|---------|----------|----------|--------|--------|\n| Quicksort  | O(n log n) | O(n log n) | O(n²) | O(log n) | No |\n| Mergesort  | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes |\n| Heapsort   | O(n log n) | O(n log n) | O(n log n) | O(1) | No |\n| Timsort    | O(n)    | O(n log n) | O(n log n) | O(n) | Yes |\n| Counting   | O(n+k)  | O(n+k)   | O(n+k)   | O(k)   | Yes |\n\n## Key Insights\n\n**Quicksort** is fastest in practice due to cache efficiency, but degrades to O(n²) on sorted input without a good pivot strategy (e.g., median-of-three or random pivot).\n\n**Mergesort** guarantees O(n log n) and is stable — preferred for linked lists and external sorting where random access is expensive.\n\n**Timsort** (Python, Java) exploits natural runs in real-world data, often achieving near O(n) on partially-sorted inputs.\n\n## When To Use What\n\n- Small arrays (< 20 elements): insertion sort (low constant factor)\n- General purpose: quicksort with random pivot\n- Stability required: mergesort or timsort\n- Fixed memory: heapsort\n- Integer range known: radix or counting sort",
+      "path": "content/notes/permanent/ZK-20260712-ALG-001-sorting-complexity.md"
+    },
+    {
+      "id": "ZK-20260712-ALG-002-quicksort",
+      "title": "Quicksort — Partition Strategy and Pivot Selection",
+      "type": "permanent",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "sorting",
+        "quicksort",
+        "divide-and-conquer"
+      ],
+      "summary": "Quicksort partitions around a pivot; pivot choice dominates performance.",
+      "links": [
+        {
+          "target": "ZK-20260712-ALG-001-sorting-complexity",
+          "type": "supports"
+        },
+        {
+          "target": "ZK-20260712-ALG-004-graph-bfs-dfs",
+          "type": "references"
+        }
+      ],
+      "body": "## How Quicksort Works\n\nQuicksort is a divide-and-conquer algorithm:\n\n1. Choose a **pivot** element.\n2. **Partition**: rearrange so elements < pivot come before it, elements > pivot come after.\n3. Recursively apply to each sub-array.\n\n```python\ndef quicksort(arr, lo, hi):\n    if lo < hi:\n        pivot_idx = partition(arr, lo, hi)\n        quicksort(arr, lo, pivot_idx - 1)\n        quicksort(arr, pivot_idx + 1, hi)\n\ndef partition(arr, lo, hi):\n    pivot = arr[hi]\n    i = lo - 1\n    for j in range(lo, hi):\n        if arr[j] <= pivot:\n            i += 1\n            arr[i], arr[j] = arr[j], arr[i]\n    arr[i + 1], arr[hi] = arr[hi], arr[i + 1]\n    return i + 1\n```\n\n## Pivot Strategies\n\n| Strategy | Description | Risk |\n|----------|-------------|------|\n| Last element | Simple, classic | O(n²) on sorted input |\n| Random | Pick random index | Avoids adversarial inputs |\n| Median-of-three | Median of first/mid/last | Better average case |\n| Ninther | Median of medians | Robust, used in introsort |\n\n## Introsort\n\nModern standard libraries (C++ `std::sort`) use **introsort**: quicksort with a fallback to heapsort when recursion depth exceeds `2 log n`, preventing worst-case behaviour.",
+      "path": "content/notes/permanent/ZK-20260712-ALG-002-quicksort.md"
+    },
+    {
+      "id": "ZK-20260712-ALG-003-dynamic-programming",
+      "title": "Dynamic Programming — Optimal Substructure and Memoisation",
+      "type": "permanent",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "dp",
+        "optimisation",
+        "memoisation"
+      ],
+      "summary": "DP solves problems by breaking them into overlapping subproblems and caching results.",
+      "links": [
+        {
+          "target": "ZK-20260712-ALG-001-sorting-complexity",
+          "type": "references"
+        },
+        {
+          "target": "ZK-20260712-ALG-004-graph-bfs-dfs",
+          "type": "contrasts"
+        }
+      ],
+      "body": "## Two Conditions for DP\n\nA problem is solvable with DP when:\n\n1. **Optimal substructure**: the optimal solution contains optimal solutions to subproblems.\n2. **Overlapping subproblems**: the same subproblems recur many times.\n\n## Top-Down (Memoisation) vs Bottom-Up (Tabulation)\n\n```python\n# Top-down: natural recursion + cache\nfrom functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    if n <= 1: return n\n    return fib(n-1) + fib(n-2)\n\n# Bottom-up: fill table iteratively\ndef fib_tab(n):\n    dp = [0] * (n + 1)\n    dp[1] = 1\n    for i in range(2, n + 1):\n        dp[i] = dp[i-1] + dp[i-2]\n    return dp[n]\n```\n\n## Classic DP Problems\n\n| Problem | State | Transition | Complexity |\n|---------|-------|-----------|------------|\n| Fibonacci | dp[n] | dp[n-1]+dp[n-2] | O(n) |\n| 0/1 Knapsack | dp[i][w] | max(skip, take) | O(nW) |\n| LCS | dp[i][j] | match or skip | O(mn) |\n| Edit Distance | dp[i][j] | insert/delete/replace | O(mn) |\n| Coin Change | dp[amount] | min coins | O(amount×coins) |\n\n## Space Optimisation\n\nMany 2D DP tables can be reduced to 1D by observing that only the previous row (or two values) are needed. This halves or further reduces space from O(mn) to O(n).",
+      "path": "content/notes/permanent/ZK-20260712-ALG-003-dynamic-programming.md"
+    },
+    {
+      "id": "ZK-20260712-ALG-004-graph-bfs-dfs",
+      "title": "BFS and DFS — When to Use Which Graph Traversal",
+      "type": "permanent",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "graphs",
+        "bfs",
+        "dfs",
+        "traversal"
+      ],
+      "summary": "BFS explores layer by layer; DFS goes deep first. Each is optimal for different problems.",
+      "links": [
+        {
+          "target": "ZK-20260712-ALG-005-dijkstra",
+          "type": "elaborates"
+        },
+        {
+          "target": "ZK-20260712-ALG-003-dynamic-programming",
+          "type": "contrasts"
+        }
+      ],
+      "body": "## BFS (Breadth-First Search)\n\nUses a **queue**. Explores all neighbours at depth d before moving to depth d+1.\n\n```python\nfrom collections import deque\n\ndef bfs(graph, start):\n    visited = {start}\n    queue = deque([start])\n    while queue:\n        node = queue.popleft()\n        for neighbour in graph[node]:\n            if neighbour not in visited:\n                visited.add(neighbour)\n                queue.append(neighbour)\n```\n\n**Use BFS when:** finding shortest path in unweighted graphs, level-order traversal, nearest reachable node.\n\n## DFS (Depth-First Search)\n\nUses a **stack** (or recursion). Goes as deep as possible before backtracking.\n\n```python\ndef dfs(graph, node, visited=None):\n    if visited is None: visited = set()\n    visited.add(node)\n    for neighbour in graph[node]:\n        if neighbour not in visited:\n            dfs(graph, neighbour, visited)\n```\n\n**Use DFS when:** detecting cycles, topological sort, connected components, maze solving, generating permutations.\n\n## Comparison\n\n| | BFS | DFS |\n|---|---|---|\n| Data structure | Queue | Stack / recursion |\n| Shortest path | Yes (unweighted) | No |\n| Memory | O(width) — can be large | O(depth) — can be deep |\n| Cycle detection | Yes | Yes |\n| Topological sort | No | Yes (DFS-based) |",
+      "path": "content/notes/permanent/ZK-20260712-ALG-004-graph-bfs-dfs.md"
+    },
+    {
+      "id": "ZK-20260712-ALG-005-dijkstra",
+      "title": "Dijkstra's Algorithm — Shortest Path in Weighted Graphs",
+      "type": "permanent",
+      "theme": "algorithms",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "graphs",
+        "shortest-path",
+        "dijkstra",
+        "priority-queue"
+      ],
+      "summary": "Dijkstra finds the shortest path from a source in O((V+E) log V) using a min-heap.",
+      "links": [
+        {
+          "target": "ZK-20260712-ALG-004-graph-bfs-dfs",
+          "type": "supports"
+        }
+      ],
+      "body": "## Algorithm\n\n```python\nimport heapq\n\ndef dijkstra(graph, source):\n    dist = {node: float('inf') for node in graph}\n    dist[source] = 0\n    heap = [(0, source)]          # (distance, node)\n\n    while heap:\n        d, u = heapq.heappop(heap)\n        if d > dist[u]: continue  # stale entry\n        for v, weight in graph[u]:\n            if dist[u] + weight < dist[v]:\n                dist[v] = dist[u] + weight\n                heapq.heappush(heap, (dist[v], v))\n    return dist\n```\n\n## Key Constraints\n\n- **Non-negative weights only.** Negative edges break the greedy assumption. Use Bellman-Ford instead.\n- **Complexity**: O((V + E) log V) with a binary heap; O(V log V + E) with a Fibonacci heap.\n\n## Real-World Applications\n\n- Network routing protocols (OSPF)\n- GPS navigation (A* is Dijkstra with a heuristic)\n- Financial transaction graph shortest paths\n- Dependency resolution in build systems",
+      "path": "content/notes/permanent/ZK-20260712-ALG-005-dijkstra.md"
+    },
+    {
+      "id": "ZK-20260712-CLD-001-aws-well-architected",
+      "title": "AWS Well-Architected Framework — Five Pillars",
+      "type": "permanent",
+      "theme": "cloud-architecture",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "aws",
+        "well-architected",
+        "cloud"
+      ],
+      "summary": "Five pillars that define production-grade cloud architecture on AWS.",
+      "links": [
+        {
+          "target": "ZK-20260712-CLD-002-microservices-patterns",
+          "type": "elaborates"
+        },
+        {
+          "target": "ZK-20260712-CLD-003-event-driven-architecture",
+          "type": "supports"
+        }
+      ],
+      "body": "## The Five Pillars\n\n### 1. Operational Excellence\nAutomate everything. Infrastructure as code (CloudFormation / Terraform). Runbooks for all operational procedures. Monitor with structured logging and distributed tracing.\n\n### 2. Security\nDefence in depth: IAM least-privilege, VPC network segmentation, encryption at rest (KMS) and in transit (TLS). Enable GuardDuty, Security Hub, and CloudTrail in all accounts.\n\n### 3. Reliability\nDesign for failure. Multi-AZ deployments. Auto Scaling groups with health checks. Circuit breakers on inter-service calls. RTO/RPO defined per service tier.\n\n### 4. Performance Efficiency\nRight-size compute. Use managed services where possible (RDS, ElastiCache, SQS). Cache aggressively at every layer. Profile before optimising.\n\n### 5. Cost Optimisation\nTag everything. Rightsizing reports. Reserved Instances for baseline, Spot for batch. Delete unattached EBS volumes. Set billing alerts.\n\n## Application to Financial Platforms\n\nRisk and lending platforms require **Reliability** and **Security** as primary pillars — RTO measured in minutes, compliance audit trails mandatory. Performance Efficiency matters for real-time pricing engines where latency directly impacts P&L.",
+      "path": "content/notes/permanent/ZK-20260712-CLD-001-aws-well-architected.md"
+    },
+    {
+      "id": "ZK-20260712-CLD-002-microservices-patterns",
+      "title": "Microservices Decomposition Patterns",
+      "type": "permanent",
+      "theme": "cloud-architecture",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "microservices",
+        "ddd",
+        "decomposition"
+      ],
+      "summary": "Decompose services by business capability, not by technology layer.",
+      "links": [
+        {
+          "target": "ZK-20260712-CLD-001-aws-well-architected",
+          "type": "supports"
+        },
+        {
+          "target": "ZK-20260712-CLD-003-event-driven-architecture",
+          "type": "elaborates"
+        }
+      ],
+      "body": "## Decomposition Strategies\n\n### By Business Capability\nEach service owns a bounded context in Domain-Driven Design terms. A Risk service owns risk calculations, positions, and related data — it does not share a database with the Trades service.\n\n### By Subdomain\n- **Core domain**: competitive differentiator — invest heavily (e.g. real-time risk engine)\n- **Supporting subdomain**: necessary but not differentiating (e.g. user notifications)\n- **Generic subdomain**: buy or use open-source (e.g. authentication)\n\n## Key Patterns\n\n| Pattern | Problem Solved |\n|---------|---------------|\n| API Gateway | Single entry point, auth, rate limiting |\n| Service Mesh (Istio) | Observability, mTLS, traffic management |\n| Strangler Fig | Incremental migration from monolith |\n| Saga | Distributed transactions without 2PC |\n| CQRS | Separate read/write models for scale |\n| Outbox Pattern | Reliable event publishing with DB writes |\n\n## The Monolith Trap\n\nA distributed monolith is worse than a monolith: you get the operational complexity of microservices with the tight coupling of a monolith. Start with a modular monolith, extract services only when team/scaling boundaries demand it.",
+      "path": "content/notes/permanent/ZK-20260712-CLD-002-microservices-patterns.md"
+    },
+    {
+      "id": "ZK-20260712-CLD-003-event-driven-architecture",
+      "title": "Event-Driven Architecture with Kafka",
+      "type": "permanent",
+      "theme": "cloud-architecture",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "kafka",
+        "event-driven",
+        "streaming"
+      ],
+      "summary": "Kafka decouples producers from consumers and enables replay, scaling, and audit trails.",
+      "links": [
+        {
+          "target": "ZK-20260712-CLD-002-microservices-patterns",
+          "type": "supports"
+        },
+        {
+          "target": "ZK-20260712-CLD-004-infrastructure-as-code",
+          "type": "references"
+        }
+      ],
+      "body": "## Core Kafka Concepts\n\n- **Topic**: named log of ordered, immutable records.\n- **Partition**: unit of parallelism; ordered within partition, not across.\n- **Consumer Group**: each group reads a topic independently; partitions are balanced across group members.\n- **Offset**: pointer to a consumer's position in a partition.\n\n## Producer Guarantees\n\n```java\nProperties props = new Properties();\nprops.put(\"acks\", \"all\");          // wait for all ISR replicas\nprops.put(\"retries\", 3);\nprops.put(\"enable.idempotence\", \"true\"); // exactly-once semantics\n```\n\n`acks=all` + `min.insync.replicas=2` + idempotent producer = **exactly-once** delivery at the Kafka level.\n\n## Patterns for Financial Systems\n\n**Trade Event Log**: every trade mutation published as an immutable event. Downstream risk, reporting, and compliance systems consume independently. Replay any point in history.\n\n**Request-Reply over Kafka**: correlation ID in message headers; reply topic per request. Avoids tight HTTP coupling between services.\n\n**Change Data Capture (CDC)**: Debezium captures DB changes into Kafka topics. Eliminates dual-writes. All services see a consistent event stream.\n\n## Operational Considerations\n\n- Retain topics long enough for replay (e.g. 7 days for risk, longer for audit).\n- Monitor consumer lag — a growing lag means a downstream service is falling behind.\n- Schema Registry (Avro/Protobuf) prevents breaking schema changes.",
+      "path": "content/notes/permanent/ZK-20260712-CLD-003-event-driven-architecture.md"
+    },
+    {
+      "id": "ZK-20260712-CLD-004-infrastructure-as-code",
+      "title": "Infrastructure as Code — Terraform Best Practices",
+      "type": "permanent",
+      "theme": "cloud-architecture",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "terraform",
+        "iac",
+        "devops"
+      ],
+      "summary": "Terraform enables reproducible, version-controlled cloud infrastructure.",
+      "links": [
+        {
+          "target": "ZK-20260712-CLD-001-aws-well-architected",
+          "type": "supports"
+        }
+      ],
+      "body": "## Module Structure\n\n```\ninfrastructure/\n├── modules/\n│   ├── vpc/\n│   ├── eks-cluster/\n│   └── rds-postgres/\n├── environments/\n│   ├── dev/\n│   │   └── main.tf      # references modules\n│   ├── staging/\n│   └── prod/\n└── backend.tf            # S3 + DynamoDB state locking\n```\n\n## State Management\n\n- Remote state in S3 with DynamoDB for locking.\n- Separate state files per environment and per module group.\n- Never edit state manually. Use `terraform state mv` for refactors.\n\n## Key Practices\n\n1. **Plan before apply**: always review `terraform plan` output in CI before `apply`.\n2. **Immutable infrastructure**: prefer replacing resources over modifying in-place.\n3. **Tagging strategy**: `Environment`, `Team`, `CostCentre`, `ManagedBy=terraform`.\n4. **Drift detection**: run `terraform plan` on a schedule to detect manual changes.\n5. **Secrets**: never in `.tf` files. Use AWS Secrets Manager or Vault with the Terraform provider.",
+      "path": "content/notes/permanent/ZK-20260712-CLD-004-infrastructure-as-code.md"
+    },
+    {
+      "id": "ZK-20260712-ML-001-model-evaluation",
+      "title": "Model Evaluation Metrics — Classification and Regression",
+      "type": "permanent",
+      "theme": "machine-learning",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "ml",
+        "evaluation",
+        "metrics"
+      ],
+      "summary": "Choosing the right metric matters more than optimising the wrong one.",
+      "links": [
+        {
+          "target": "ZK-20260712-ML-002-llm-prompt-engineering",
+          "type": "references"
+        },
+        {
+          "target": "ZK-20260712-ML-003-feature-engineering",
+          "type": "supports"
+        }
+      ],
+      "body": "## Classification Metrics\n\n| Metric | Formula | Use When |\n|--------|---------|----------|\n| Accuracy | (TP+TN)/(TP+TN+FP+FN) | Balanced classes |\n| Precision | TP/(TP+FP) | False positives are costly |\n| Recall | TP/(TP+FN) | False negatives are costly |\n| F1 Score | 2·P·R/(P+R) | Imbalanced classes |\n| ROC-AUC | Area under ROC curve | Ranking quality |\n\n**In fraud detection**: recall matters most — missing a fraud (FN) is worse than a false alarm.\n\n**In spam filtering**: precision matters — a legitimate email going to spam is very disruptive.\n\n## Regression Metrics\n\n| Metric | Sensitivity to Outliers |\n|--------|------------------------|\n| MAE | Low — treats all errors equally |\n| MSE / RMSE | High — penalises large errors quadratically |\n| MAPE | Relative — good for forecasting |\n| R² | Proportion of variance explained |\n\n## Confusion Matrix Reading\n\n```\n                 Predicted\n                 Pos    Neg\nActual   Pos  [ TP  |  FN ]\n         Neg  [ FP  |  TN ]\n```\n\nA model with high precision but low recall is conservative (misses positives). High recall but low precision is aggressive (many false alarms). F1 balances both.",
+      "path": "content/notes/permanent/ZK-20260712-ML-001-model-evaluation.md"
+    },
+    {
+      "id": "ZK-20260712-ML-002-llm-prompt-engineering",
+      "title": "LLM Prompt Engineering Patterns",
+      "type": "permanent",
+      "theme": "machine-learning",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "llm",
+        "prompt-engineering",
+        "ai"
+      ],
+      "summary": "Structured prompts dramatically improve LLM output quality and reliability.",
+      "links": [
+        {
+          "target": "ZK-20260712-ML-001-model-evaluation",
+          "type": "references"
+        },
+        {
+          "target": "ZK-20260712-ML-003-feature-engineering",
+          "type": "references"
+        }
+      ],
+      "body": "## Core Patterns\n\n### 1. Zero-Shot Prompting\nAsk directly without examples. Works for common tasks the model has seen in training.\n\n```\nSummarise this risk report in 3 bullet points:\n[report text]\n```\n\n### 2. Few-Shot Prompting\nProvide 2–5 examples of input/output pairs before the actual request. Dramatically improves formatting consistency and task adherence.\n\n### 3. Chain-of-Thought (CoT)\nInstruct the model to reason step-by-step before giving a final answer.\n\n```\nThink step by step. What is the VaR impact of adding a 1M EUR long position in 10-year Bunds?\n```\n\n### 4. Role Prompting\n```\nYou are a senior risk analyst at an investment bank. Review this trade for regulatory capital implications.\n```\n\n### 5. Output Structuring\nSpecify exact output format to make responses parseable.\n\n```\nReturn a JSON object with fields: risk_level (low|medium|high), reason (string), suggested_action (string).\n```\n\n## Prompt Injection Awareness\n\nNever concatenate untrusted user input directly into prompts that access sensitive data. Validate and sanitise inputs. Use system prompts to set hard constraints the model must not override.\n\n## Temperature and Top-P\n\n- `temperature=0`: deterministic, best for code/structured output.\n- `temperature=0.7`: balanced creativity for analysis.\n- `temperature=1.0`: creative writing, brainstorming.\n- `top_p=0.9`: nucleus sampling, limits token set to 90% probability mass.",
+      "path": "content/notes/permanent/ZK-20260712-ML-002-llm-prompt-engineering.md"
+    },
+    {
+      "id": "ZK-20260712-ML-003-feature-engineering",
+      "title": "Feature Engineering for Financial Time Series",
+      "type": "permanent",
+      "theme": "machine-learning",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "ml",
+        "feature-engineering",
+        "time-series"
+      ],
+      "summary": "Feature quality dominates model performance — garbage in, garbage out.",
+      "links": [
+        {
+          "target": "ZK-20260712-ML-001-model-evaluation",
+          "type": "supports"
+        },
+        {
+          "target": "ZK-20260712-QF-001-var-calculation",
+          "type": "applies-to"
+        }
+      ],
+      "body": "## Time-Series Feature Types\n\n### Lag Features\nPrevious values as predictors: `price_t-1`, `price_t-5`, `price_t-22` (daily, weekly, monthly).\n\n### Rolling Statistics\n```python\ndf['rolling_mean_20'] = df['price'].rolling(20).mean()\ndf['rolling_std_20']  = df['price'].rolling(20).std()\ndf['rolling_zscore']  = (df['price'] - df['rolling_mean_20']) / df['rolling_std_20']\n```\n\n### Returns and Log Returns\n```python\ndf['return'] = df['price'].pct_change()\ndf['log_return'] = np.log(df['price'] / df['price'].shift(1))\n```\n\nLog returns are preferred because they are additive over time and approximately normally distributed for small values.\n\n## Common Pitfalls\n\n1. **Look-ahead bias**: using future data to compute features. Always compute features using only data available at prediction time.\n2. **Data leakage**: target variable information embedded in features (e.g. using end-of-day price to predict intraday move).\n3. **Non-stationarity**: raw prices are non-stationary. Use returns or differences.\n4. **Survivorship bias**: training on only companies that existed at end of period skews results.\n\n## Normalisation\n\nUse **RobustScaler** (IQR-based) for financial data — resistant to outliers from market shocks that StandardScaler would amplify.",
+      "path": "content/notes/permanent/ZK-20260712-ML-003-feature-engineering.md"
+    },
+    {
+      "id": "ZK-20260712-QF-001-var-calculation",
+      "title": "Value at Risk (VaR) — Methods and Limitations",
+      "type": "permanent",
+      "theme": "quantitative-finance",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "var",
+        "risk",
+        "quant-finance"
+      ],
+      "summary": "VaR estimates maximum expected loss at a given confidence level over a holding period.",
+      "links": [
+        {
+          "target": "ZK-20260712-QF-002-xva-adjustments",
+          "type": "elaborates"
+        },
+        {
+          "target": "ZK-20260712-ML-003-feature-engineering",
+          "type": "references"
+        }
+      ],
+      "body": "## Definition\n\n**VaR(α, T)** = the loss L such that P(loss > L) = 1 - α over horizon T.\n\nA 1-day 99% VaR of $1M means: there is a 1% probability of losing more than $1M on any given day.\n\n## Three Methods\n\n### 1. Historical Simulation\nReplay the last N days of actual P&L.\n\n```python\nreturns = portfolio.pct_change().dropna()\nvar_99 = np.percentile(returns, 1) * portfolio_value\n```\n\n**Pros**: captures fat tails and correlations automatically.  \n**Cons**: assumes history repeats; slow to react to regime changes.\n\n### 2. Variance-Covariance (Parametric)\nAssumes normal distribution of returns.\n\n```\nVaR = Z_α × σ × √T × Portfolio Value\nZ_99 = 2.326\n```\n\n**Pros**: fast, analytically tractable.  \n**Cons**: underestimates tail risk; assumes normality and linear positions.\n\n### 3. Monte Carlo Simulation\nSimulate thousands of scenarios using stochastic models.\n\n**Pros**: handles non-linear instruments (options), custom distributions.  \n**Cons**: computationally expensive; model risk.\n\n## Limitations of VaR\n\n- VaR says nothing about losses **beyond** the threshold (tail shape).\n- Not sub-additive: VaR(A+B) can exceed VaR(A) + VaR(B).\n- Use **Expected Shortfall (CVaR)** = average loss beyond VaR — is sub-additive and preferred under Basel III.\n\n## Backtesting\n\nKupiec test and Christoffersen test verify whether VaR exceedances match expected frequency. Regulators require backtesting over 250 trading days.",
+      "path": "content/notes/permanent/ZK-20260712-QF-001-var-calculation.md"
+    },
+    {
+      "id": "ZK-20260712-QF-002-xva-adjustments",
+      "title": "XVA — Valuation Adjustments for Derivatives",
+      "type": "permanent",
+      "theme": "quantitative-finance",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "xva",
+        "derivatives",
+        "credit-risk"
+      ],
+      "summary": "XVA adjustments account for counterparty credit risk, funding costs, and capital charges.",
+      "links": [
+        {
+          "target": "ZK-20260712-QF-001-var-calculation",
+          "type": "supports"
+        },
+        {
+          "target": "ZK-20260712-QF-003-fixed-income-basics",
+          "type": "references"
+        }
+      ],
+      "body": "## The XVA Family\n\n| Adjustment | Full Name | What It Captures |\n|------------|-----------|-----------------|\n| CVA | Credit Valuation Adjustment | Expected loss from counterparty default |\n| DVA | Debit Valuation Adjustment | Own default risk (controversial) |\n| FVA | Funding Valuation Adjustment | Cost of funding uncollateralised positions |\n| MVA | Margin Valuation Adjustment | Cost of posting initial margin |\n| KVA | Capital Valuation Adjustment | Cost of regulatory capital |\n| ColVA | Collateral Valuation Adjustment | Non-cash or non-standard collateral |\n\n## CVA Intuition\n\nCVA = Expected Exposure (EE) × Probability of Default (PD) × Loss Given Default (LGD)\n\nMore precisely:\n```\nCVA ≈ (1-R) × Σ EE(t_i) × ΔPD(t_i)\n```\nwhere R is recovery rate and EE is discounted expected positive exposure at each time step.\n\n## CVA Desk Reality\n\nAt investment banks, CVA is managed centrally by a dedicated desk which hedges the credit risk using CDS. This centralises counterparty risk management and allows pricing it back into trades at inception.\n\n## Regulatory Angle\n\nUnder **SA-CVA** (Basel III), banks must hold capital against CVA volatility — not just the CVA level. This incentivises hedging CVA with eligible instruments (CDS, index CDS).",
+      "path": "content/notes/permanent/ZK-20260712-QF-002-xva-adjustments.md"
+    },
+    {
+      "id": "ZK-20260712-QF-003-fixed-income-basics",
+      "title": "Fixed Income Fundamentals — Duration, Convexity, and Yield",
+      "type": "permanent",
+      "theme": "quantitative-finance",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "fixed-income",
+        "duration",
+        "bonds"
+      ],
+      "summary": "Duration measures interest rate sensitivity; convexity corrects for non-linearity.",
+      "links": [
+        {
+          "target": "ZK-20260712-QF-002-xva-adjustments",
+          "type": "references"
+        }
+      ],
+      "body": "## Bond Price and Yield\n\nBond price is the present value of all cash flows:\n\n$$P = \\sum_{t=1}^{T} \\frac{C}{(1+y)^t} + \\frac{F}{(1+y)^T}$$\n\nwhere C = coupon, F = face value, y = yield-to-maturity.\n\n**Price and yield move inversely**: when yields rise, bond prices fall.\n\n## Duration\n\n**Macaulay Duration** = weighted average time to receive cash flows (in years).\n\n**Modified Duration** = price sensitivity to yield changes:\n\n$$\\text{Modified Duration} = -\\frac{1}{P}\\frac{dP}{dy} \\approx \\frac{\\text{Macaulay Duration}}{1+y}$$\n\nRule of thumb: a bond with modified duration 5 will lose ~5% in value if yields rise 100bps.\n\n```python\ndelta_P = -modified_duration * delta_y * P\n```\n\n## Convexity\n\nDuration is a linear approximation. Convexity corrects for the curvature of the price-yield relationship:\n\n$$\\Delta P \\approx -D \\cdot \\Delta y \\cdot P + \\frac{1}{2} C \\cdot (\\Delta y)^2 \\cdot P$$\n\nPositive convexity (standard bonds) means price gains from falling yields exceed losses from rising yields — good for the holder.\n\n## DV01\n\nDollar Value of a Basis Point: change in portfolio value for a 1bp parallel shift in yield curve. The standard risk measure for rates trading desks.",
+      "path": "content/notes/permanent/ZK-20260712-QF-003-fixed-income-basics.md"
+    },
+    {
+      "id": "ZK-20260712-UNIX-001-unix-philosophy",
+      "title": "Unix Philosophy — Small Tools That Compose",
+      "type": "permanent",
+      "theme": "unix-engineering",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "unix",
+        "philosophy",
+        "design"
+      ],
+      "summary": "Write programs that do one thing well and that work together via text streams.",
+      "links": [
+        {
+          "target": "ZK-20260712-UNIX-002-shell-scripting-patterns",
+          "type": "elaborates"
+        },
+        {
+          "target": "ZK-20260712-CLD-002-microservices-patterns",
+          "type": "applies-to"
+        }
+      ],
+      "body": "## The Three Rules (Doug McIlroy)\n\n1. Write programs that **do one thing** and do it well.\n2. Write programs that **work together**.\n3. Write programs that **handle text streams**, because that is a universal interface.\n\n## The Power of Pipes\n\n```bash\n# Find the 5 most common HTTP status codes in a log file\ncat access.log | awk '{print $9}' | sort | uniq -c | sort -rn | head -5\n```\n\nEach tool does one job; the pipe composes them. Replace `awk` with a different parser without changing anything else.\n\n## Why It Matters for Modern Engineering\n\n- **Microservices are the Unix philosophy at service scale**: small, focused services communicating over well-defined interfaces.\n- **Container images** should do one thing — single process, minimal footprint.\n- **Functions** in FaaS (Lambda) carry this further: one event, one purpose.\n\n## Anti-Patterns This Prevents\n\n- God objects that know everything\n- Tight coupling between unrelated concerns\n- Hard-to-test monolithic functions\n- Tools that need a GUI to be useful",
+      "path": "content/notes/permanent/ZK-20260712-UNIX-001-unix-philosophy.md"
+    },
+    {
+      "id": "ZK-20260712-UNIX-002-shell-scripting-patterns",
+      "title": "Shell Scripting — Reliability Patterns",
+      "type": "permanent",
+      "theme": "unix-engineering",
+      "status": "evergreen",
+      "created": "2026-07-12",
+      "updated": "2026-07-12",
+      "tags": [
+        "bash",
+        "shell-scripting",
+        "unix"
+      ],
+      "summary": "Reliable shell scripts fail fast, quote variables, and handle errors explicitly.",
+      "links": [
+        {
+          "target": "ZK-20260712-UNIX-001-unix-philosophy",
+          "type": "supports"
+        },
+        {
+          "target": "ZK-20260712-CLD-004-infrastructure-as-code",
+          "type": "references"
+        }
+      ],
+      "body": "## Safety Header\n\nEvery production script should start with:\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n```\n\n- `set -e`: exit immediately on error.\n- `set -u`: treat unset variables as errors.\n- `set -o pipefail`: pipe fails if any command in the pipeline fails.\n\n## Variable Quoting\n\n```bash\n# WRONG — breaks if path has spaces\ncp $source_file $dest_dir\n\n# RIGHT\ncp \"$source_file\" \"$dest_dir\"\n```\n\nAlways double-quote variables to prevent word splitting and glob expansion.\n\n## Idempotent Operations\n\nScripts that run infrastructure should be idempotent — running them twice produces the same result as running once.\n\n```bash\n# Idempotent directory creation\nmkdir -p \"$TARGET_DIR\"\n\n# Idempotent symlink\nln -sfn \"$source\" \"$link\"\n```\n\n## Error Handling Pattern\n\n```bash\ncleanup() {\n    local exit_code=$?\n    # cleanup actions\n    exit $exit_code\n}\ntrap cleanup EXIT\n\n# ... rest of script\n```\n\n## Useful One-Liners\n\n```bash\n# Find files modified in last 24h\nfind . -mtime -1 -type f\n\n# Monitor a log file in real time\ntail -f /var/log/app.log | grep ERROR\n\n# Show disk usage sorted\ndu -sh * | sort -rh | head -20\n\n# Check which process owns a port\nlsof -i :8080\n```",
+      "path": "content/notes/permanent/ZK-20260712-UNIX-002-shell-scripting-patterns.md"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Themes | Public Knowledge Initiative</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body class="is-preload">
+    <div id="wrapper">
+      <div id="main">
+        <div class="inner">
+          <header id="headerContent"></header>
+          <section>
+            <header class="major"><h2>Themes</h2></header>
+            <p>Theme pages group notes into meaningful domains for easier onboarding.</p>
+            <div id="themeList"></div>
+          </section>
+        </div>
+      </div>
+      <div id="sidebarContent"></div>
+    </div>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+      async function initThemes() {
+        const target = document.getElementById('themeList');
+        if (!target) return;
+        const res = await fetch('data/knowledge/themes.json');
+        const data = await res.json();
+        target.innerHTML = data.themes.map((t) => `<article class="box"><h3>${t.title}</h3><p>${t.summary || ''}</p><p><a href="${t.path}" target="_blank" rel="noopener">Open markdown source</a></p></article>`).join('');
+      }
+      $(function () {
+        $('#sidebarContent').load('sidebar.html');
+        $('#headerContent').load('header.html');
+      });
+      initThemes();
+    </script>
+  </body>
+</html>

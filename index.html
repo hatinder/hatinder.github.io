@@ -17,7 +17,7 @@
     />
     <meta
       name="description"
-      content="25+ years driving digital transformation, risk platform modernization, and AI-assisted development across top-tier investment banks. Building next-generation financial platforms with cloud, machine learning, and quantitative expertise."
+      content="20+ years driving digital transformation, risk platform modernization, and AI-assisted development across top-tier investment banks. Building next-generation financial platforms with cloud, machine learning, and quantitative expertise."
     />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="assets/css/main.css" />
@@ -104,6 +104,48 @@
       .banner-highlights li:last-child {
         margin-bottom: 0;
       }
+      .leadership-timeline {
+        display: block;
+        margin: 0;
+      }
+      .leadership-timeline article {
+        display: block;
+        width: 100%;
+        padding: 0;
+        margin: 0 0 8px 0;
+        border-left: none;
+        text-align: left;
+      }
+      .timeline-year {
+        display: inline-block;
+        min-width: 110px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #0066cc;
+        margin-right: 10px;
+      }
+      .timeline-details {
+        display: inline;
+        color: #2a2a2a;
+        line-height: 1.6;
+      }
+      .timeline-role,
+      .timeline-company,
+      .timeline-location {
+        display: inline;
+        white-space: nowrap;
+      }
+      .timeline-role {
+        font-weight: 700;
+        color: #1f2a37;
+      }
+      .timeline-separator {
+        display: inline;
+        color: #8a8a8a;
+        margin: 0 6px;
+      }
       @media screen and (max-width: 736px) {
         .name-avatar {
           width: 42px;
@@ -112,6 +154,17 @@
         .banner-info-panel {
           width: 100%;
           margin-top: 18px;
+        }
+        .leadership-timeline article {
+          margin-bottom: 10px;
+        }
+        .timeline-year,
+        .timeline-role,
+        .timeline-company,
+        .timeline-location,
+        .timeline-separator {
+          display: inline;
+          white-space: normal;
         }
       }
     </style>
@@ -185,49 +238,45 @@
             <header class="major">
               <h2>Leadership Journey: From Foundation to Impact</h2>
             </header>
-            <div class="features">
+            <div class="features leadership-timeline">
               <article>
-                <span class="icon solid fa-star"></span>
-                <div class="content">
-                  <h3>Executive Director</h3>
-                  <h4>Goldman Sachs, Birmingham (Apr 2022 – Present)</h4>
+                <div class="timeline-year">2022 – Present</div>
+                <div class="timeline-details">
+                  <span class="timeline-role">Executive Director</span>
+                  <span class="timeline-separator">•</span>
+                  <span class="timeline-company">Goldman Sachs</span>
+                  <span class="timeline-separator">•</span>
+                  <span class="timeline-location">Birmingham</span>
                 </div>
               </article>
               <article>
-                <span class="icon solid fa-rocket"></span>
-                <div class="content">
-                  <h3>Senior Software Engineer</h3>
-                  <h4>Finastra, Nottingham (Sep 2019 – Mar 2022)</h4>
+                <div class="timeline-year">2019 – 2022</div>
+                <div class="timeline-details">
+                  <span class="timeline-role">Senior Software Engineer</span>
+                  <span class="timeline-separator">•</span>
+                  <span class="timeline-company">Finastra</span>
+                  <span class="timeline-separator">•</span>
+                  <span class="timeline-location">Nottingham</span>
                 </div>
               </article>
               <article>
-                <span class="icon solid fa-cog"></span>
-                <div class="content">
-                  <h3>Assistant Vice President</h3>
-                  <h4>
-                    Credit Suisse, Singapore & London (Jul 2006 – May 2018)
-                  </h4>
+                <div class="timeline-year">2018 – 2019</div>
+                <div class="timeline-details">
+                  <span class="timeline-role"
+                    >Masters in Finance &amp; Computational Mathematics</span
+                  >
+                  <span class="timeline-separator">•</span>
+                  <span class="timeline-company">University of Nottingham</span>
                 </div>
               </article>
               <article>
-                <span class="icon solid fa-book"></span>
-                <div class="content">
-                  <h3>Masters in Finance & Computational Mathematics</h3>
-                  <h4>University of Nottingham (Sep 2018 – Sep 2019)</h4>
-                </div>
-              </article>
-              <article>
-                <span class="icon solid fa-laptop-code"></span>
-                <div class="content">
-                  <h3>Foundation: Embedded to Enterprise</h3>
-                  <h4>Early Career (Nov 2000 – Jun 2006)</h4>
-                </div>
-              </article>
-              <article>
-                <span class="icon solid fa-graduation-cap"></span>
-                <div class="content">
-                  <h3>Bachelors in Electronics & Telecom</h3>
-                  <h4>Maharishi Dayanand University</h4>
+                <div class="timeline-year">2006 – 2018</div>
+                <div class="timeline-details">
+                  <span class="timeline-role">Assistant Vice President</span>
+                  <span class="timeline-separator">•</span>
+                  <span class="timeline-company">Credit Suisse</span>
+                  <span class="timeline-separator">•</span>
+                  <span class="timeline-location">Singapore &amp; London</span>
                 </div>
               </article>
             </div>
