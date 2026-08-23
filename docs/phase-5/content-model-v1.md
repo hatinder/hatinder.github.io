@@ -6,7 +6,7 @@ Define deterministic markdown structures and metadata so content can be rendered
 ## Collections
 - `content/notes/permanent/`: evergreen atomic notes.
 - `content/notes/literature/`: source-backed notes.
-- `content/notes/project/`: applied implementation notes.
+- `content/notes/project/`: applied implementation notes. 
 - `content/mocs/`: maps of content.
 - `content/themes/`: theme landing markdown.
 
